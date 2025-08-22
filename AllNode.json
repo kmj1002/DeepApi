@@ -1,0 +1,1005 @@
+{
+    "chromadb": {
+        "iconSeq": 10,
+        "label": "ChromaDB",
+        "name": "chromadb",
+        "version": 1,
+        "type": "ChromaDB",
+        "icon": "chromadb.svg",
+        "category": "General",
+        "description": "ChromaDB Node",
+        "baseClasses": [
+            "ChromaDB"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM",
+                "optional": true,
+                "list": true
+            },
+            {
+                "label": "D.B Name",
+                "name": "dbname",
+                "type": "string",
+                "placeholder": "Input D.B Name"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "LLM | WebSearch"
+                ],
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\chromadb\\ChromaDB.js"
+    },
+    "end": {
+        "iconSeq": 2,
+        "label": "End",
+        "name": "end",
+        "version": 1,
+        "type": "End",
+        "icon": "end.svg",
+        "category": "General",
+        "description": "시나리오 종료",
+        "baseClasses": [
+            "End"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "hideOutput": true,
+        "hideInputLabel": true,
+        "viewSize": "150px",
+        "attr": [
+		    "noSpawn",
+            "hideToolbar",
+            "noDelete",
+            "unique"
+        ],
+        "inputs": [
+            {
+                "label": "end",
+                "name": "input",
+                "type": "any",
+                "optional": true,
+                "list": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\end\\End.js"
+    },
+    "llm": {
+        "iconSeq": 3,
+        "label": "LLM",
+        "name": "llm",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm.svg",
+        "category": "General",
+        "description": "LLM Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "gpt-4o-mini",
+                        "name": "gpt-4o-mini"
+                    },
+                    {
+                        "label": "gpt-4o",
+                        "name": "gpt-4o"
+                    }
+                ],
+                "default": "gpt-4o-mini"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm\\LLM.js"
+    },
+    "llm_chatgpt": {
+        "iconSeq": 5,
+        "label": "LLM-ChatGPT",
+        "name": "llm_chatgpt",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm_chatgpt.svg",
+        "category": "General",
+        "description": "LLM-ChatGPT Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "gpt-4o-mini",
+                        "name": "gpt-4o-mini"
+                    },
+                    {
+                        "label": "gpt-4o",
+                        "name": "gpt-4o"
+                    }
+                ],
+                "default": "gpt-4o-mini"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm_chatgpt\\LLM_ChatGPT.js"
+    },
+    "llm_claude": {
+        "iconSeq": 6,
+        "label": "LLM-Claude",
+        "name": "llm_claude",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm_claude.svg",
+        "category": "General",
+        "description": "LLM-Claude Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "claude-3-haiku-20240307",
+                        "name": "claude-3-haiku-20240307"
+                    },
+                    {
+                        "label": "claude-3-5-sonnet-20240620",
+                        "name": "claude-3-5-sonnet-20240620"
+                    }
+                ],
+                "default": "claude-3-haiku-20240307"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm_claude\\LLM_Claude.js"
+    },
+    "llm_groq": {
+        "iconSeq": 7,
+        "label": "LLM-Groq",
+        "name": "llm_groq",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm_groq.png",
+        "category": "General",
+        "description": "LLM-Groq Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "llama3-8b-8192",
+                        "name": "llama3-8b-8192"
+                    },
+                    {
+                        "label": "llama-3.1-8b-instant",
+                        "name": "llama-3.1-8b-instant"
+                    }
+                ],
+                "default": "llama3-8b-8192"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm_groq\\LLM_Groq.js"
+    },
+    "llm_ollama": {
+        "iconSeq": 4,
+        "label": "LLM-Ollama",
+        "name": "llm_ollama",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm_ollama.svg",
+        "category": "General",
+        "description": "LLM-Ollama Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "llama3.1 8b",
+                        "name": "llama3.1 8b"
+                    }
+                ],
+                "default": "llama3.1 8b"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm_ollama\\LLM_Ollama.js"
+    },
+    "llm_upstage": {
+        "iconSeq": 8,
+        "label": "LLM-Upstage",
+        "name": "llm_upstage",
+        "version": 1,
+        "type": "LLM",
+        "icon": "llm_upstage.png",
+        "category": "General",
+        "description": "LLM-Upstage Node",
+        "baseClasses": [
+            "LLM"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM | WebSearch | ChromaDB",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "Model",
+                "name": "model",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "solar-1-mini-chat",
+                        "name": "solar-1-mini-chat"
+                    }
+                ],
+                "default": "solar-1-mini-chat"
+            },
+            {
+                "label": "Load File",
+                "name": "file_context",
+                "type": "fileContext",
+                "type2": "dynamic",
+                "dynamic": false
+            },
+            {
+                "label": "PromptFilename",
+                "name": "prompt_filename",
+                "type": "string",
+                "placeholder": "input file name"
+            },
+            {
+                "label": "Prompt",
+                "name": "prompt",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "input prompt"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm_upstage\\LLM_Upstage.js"
+    },
+    "loadFile": {
+        "iconSeq": 9,
+        "label": "LoadFile",
+        "name": "loadFile",
+        "version": 1,
+        "type": "LoadFile",
+        "icon": "loadfile.svg",
+        "category": "General",
+        "description": "LoadFile node",
+        "baseClasses": [
+            "LoadFile"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM",
+                "optional": true,
+                "list": true
+            },
+            {
+                "label": "Load File",
+                "name": "loadFile",
+                "type": "file",
+                "type2": "select",
+                "fileType": ".txt, .html, .markdown, .md, .xml"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "LLM"
+                ],
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\loadfile\\LoadFile.js"
+    },
+    "prompt": {
+        "label": "Prompt",
+        "name": "prompt",
+        "version": 1,
+        "type": "Prompt",
+        "icon": "prompt.svg",
+        "category": "General",
+        "description": "Schema to represent a basic prompt for an LLM",
+        "baseClasses": [
+            "Prompt"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM",
+                "optional": true,
+                "list": true
+            },
+            {
+                "label": "Template",
+                "name": "template",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "What is a good name for a company that makes {product}?"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "Output",
+                "name": "output",
+                "baseClasses": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "json",
+                    "array",
+                    "any"
+                ]
+            }
+        ],
+        "iconSeq": 0,
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\prompt\\Prompt.js"
+    },
+    "savefile": {
+        "iconSeq": 12,
+        "label": "SaveFile",
+        "name": "savefile",
+        "version": 1,
+        "type": "SaveFile",
+        "icon": "savefile.svg",
+        "category": "General",
+        "description": "save file node",
+        "baseClasses": [
+            "SaveFile"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "any",
+                "optional": true,
+                "list": true
+            },
+            {
+                "label": "Filename",
+                "name": "filename",
+                "placeholder": "input filename",
+                "type": "string",
+                "optional": true
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\savefile\\SaveFile.js"
+    },
+    "scenario": {
+        "iconSeq": 11,
+        "label": "Scenario",
+        "name": "scenario",
+        "version": 1,
+        "type": "Scenario",
+        "icon": "scenario.svg",
+        "category": "General",
+        "description": "Scenario Node",
+        "baseClasses": [
+            "Scenario"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "any",
+                "type2": "string",
+                "default": "input",
+                "placeholder": "input var name",
+                "optional": true,
+                "acceptVariable": true,
+                "list": true,
+                "dynamic": false
+            },
+            {
+                "label": "ScenarioName",
+                "name": "scenario_name",
+                "type": "string",
+				"type2": "scenario_list",
+                "placeholder": "input scenario name"
+            }
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "next",
+                "hidden": false,
+                "isAnchor": true
+            },
+            {
+                "label": "result",
+                "name": "result",
+                "baseClasses": [
+                    "any"
+                ],
+                "type1": "string",
+                "type2": "append_parent",
+                "hidden": true,
+                "dynamic": false,
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\scenario\\Scenario.js"
+    },
+    "start": {
+        "iconSeq": 1,
+        "label": "Start",
+        "name": "start",
+        "version": 1,
+        "type": "Start",
+        "icon": "start.svg",
+        "category": "General",
+        "description": "시작",
+        "baseClasses": [
+            "Start"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "hideOutputLabel": true,
+        "viewSize": "150px",
+        "attr": [
+		    "noSpawn",
+            "hideToolbar",
+            "noDelete",
+            "unique"
+        ],
+        "inputs": [],
+        "outputs": [
+            {
+                "label": "start",
+                "name": "next",
+                "baseClasses": [
+                    "any"
+                ],
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\start\\Start.js"
+    },
+    "websearch": {
+        "iconSeq": 13,
+        "label": "WebSearch",
+        "name": "websearch",
+        "version": 1,
+        "type": "WebSearch",
+        "icon": "websearch.svg",
+        "category": "General",
+        "description": "WebSearch node",
+        "baseClasses": [
+            "WebSearch"
+        ],
+        "tags": [
+            "PromptFlow"
+        ],
+        "note": "",
+        "inputs": [
+            {
+                "label": "Input",
+                "name": "input",
+                "type": "Start | LLM",
+                "optional": true,
+                "list": true
+            },
+            {
+                "label": "Select portal",
+                "name": "portal",
+                "type": "options",
+                "options": [
+                    {
+                        "label": "Default",
+                        "name": "default"
+                    },
+                    {
+                        "label": "Google",
+                        "name": "google"
+                    },
+                    {
+                        "label": "Naver",
+                        "name": "naver"
+                    }
+                ],
+                "default": "general"
+            },
+			{
+				"name": "prompt",
+				"rows": 4,
+				"type": "string",
+				"label": "Prompt",
+				"placeholder": "input prompt"
+			}
+        ],
+        "outputs": [
+            {
+                "label": "next",
+                "name": "next",
+                "baseClasses": [
+                    "LLM"
+                ],
+                "isAnchor": true
+            }
+        ],
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\websearch\\WebSearch.js"
+    },
+    "textinput": {
+		"icon": "@IconFileTypeTxt",
+		"name": "textinput",
+		"note": "",
+		"tags": [
+			"PromptFlow"
+		],
+		"type": "TextInput",
+		"label": "TextInput",
+		"inputs": [
+			{
+				"list": true,
+				"name": "input",
+				"type": "Start | LLM",
+				"label": "Input",
+				"type2": "string",
+				"default": "input",
+				"dynamic": false,
+				"optional": true,
+				"placeholder": "input var name",
+				"acceptVariable": true
+			},
+			{
+				"name": "prompt",
+				"rows": 4,
+				"type": "string",
+				"label": "Text",
+				"placeholder": "input prompt"
+			}
+		],
+		"iconSeq": 14,
+		"outputs": [
+			{
+				"name": "next",
+				"label": "next",
+				"isAnchor": true,
+				"baseClasses": [
+					"any"
+				]
+			}
+		],
+		"version": 1,
+		"category": "General",
+		"filePath": "",
+		"baseClasses": [
+			"TextInput"
+		],
+		"description": "TextInput node"
+	},
+    "stickyNote": {
+        "label": "Sticky Note",
+        "name": "stickyNote",
+        "version": 2,
+        "type": "StickyNote",
+        "icon": "stickyNote.svg",
+        "category": "General",
+        "tags": [
+            "PromptFlow"
+        ],
+        "description": "Add a sticky note",
+        "inputs": [
+            {
+                "label": "",
+                "name": "note",
+                "type": "string",
+                "rows": 1,
+                "placeholder": "Type something here",
+                "optional": true
+            }
+        ],
+        "baseClasses": [
+            "StickyNote"
+        ],
+        "iconSeq": 0,
+        "filePath": "D:\\work\\deep3\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\utilities\\StickyNote\\StickyNote.js"
+    }
+}

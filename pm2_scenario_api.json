@@ -1,0 +1,14 @@
+{
+  "apps": [{
+    "name": "scenario_api",
+    "script": "src/server.js",
+    "args": [],
+    "node_args": "",
+    "merge_logs": false,
+    "cmd": "/home/app/service/scenario_api",
+    "cron_restart": "0 0 * * *",
+    "env": {
+      "API_ENV": "production"
+    }
+  }]
+}

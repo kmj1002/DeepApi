@@ -1,0 +1,113 @@
+use navi;
+
+CREATE TABLE `node_groups` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `group_nm` varchar(50) NOT NULL COMMENT '노드 그룹명',
+  `description` text,
+  `in_use` tinyint NOT NULL DEFAULT '1',
+  `reg_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `upd_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `group_nm_UNIQUE` (`group_nm`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COMMENT='노드들의 그룹을 정의하는 테이블';
+
+CREATE TABLE `node_types` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_group_nm` varchar(50) NOT NULL,
+  `node_type` varchar(50) NOT NULL COMMENT '노드 타입',
+  `description` varchar(50) DEFAULT NULL COMMENT '타입에 대한 설명',
+  `in_use` tinyint NOT NULL DEFAULT '1',
+  `reg_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `upd_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `node_type_UNIQUE` (`node_type`),
+  KEY `fk_node_types_node_groups1_idx` (`node_group_nm`) /*!80000 INVISIBLE */,
+  CONSTRAINT `fk_node_types_node_groups1` FOREIGN KEY (`node_group_nm`) REFERENCES `node_groups` (`group_nm`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COMMENT='노드의 타입을 정의하는 테이블';
+
+create table 'nodes'
+(
+    id            int unsigned auto_increment
+        primary key,
+    node_group_nm varchar(50)                        not null,
+    node_type     varchar(50)                        not null comment '노드의 타입',
+    node_nm       varchar(50)                        not null comment '노드의 이름',
+    description   text                               null comment '노드에 대한 설명',
+    settings      json                               null comment '노드 구성정보, 디렉터에서 사용됨',
+    properties    json                               null comment '노드의 속성정보(예, websearch의 경우 url, params 등등)',
+    in_use        tinyint  default 1                 not null,
+    reg_dtime     datetime default CURRENT_TIMESTAMP not null,
+    upd_dtime     datetime default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP,
+    constraint node_nm_UNIQUE
+        unique (node_nm),
+    constraint fk_nodes_node_groups1
+        foreign key (node_group_nm) references navi.node_groups (group_nm),
+    constraint fk_nodes_node_types1
+        foreign key (node_type) references navi.node_types (node_type)
+)
+
+CREATE TABLE `nodes` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `node_group_nm` varchar(50) NOT NULL,
+  `node_type` varchar(50) NOT NULL COMMENT '노드의 타입',
+  `node_nm`       varchar(50)                        not null comment '노드의 이름',
+  `description` text COMMENT '노드에 대한 설명',
+  `settings` json NOT NULL COMMENT '노드 구성정보',
+  `properties`    json                               null comment '노드의 속성정보(예, websearch의 경우 url, params 등등)',
+  `in_use` tinyint NOT NULL DEFAULT '1',
+  `reg_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `upd_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `fk_nodes_node_types1_idx` (`node_type`) /*!80000 INVISIBLE */,
+  KEY `fk_nodes_node_groups1_idx` (`node_group_nm`) /*!80000 INVISIBLE */,
+  CONSTRAINT `fk_nodes_node_groups1` FOREIGN KEY (`node_group_nm`) REFERENCES `node_groups` (`group_nm`),
+  CONSTRAINT `fk_nodes_node_types1` FOREIGN KEY (`node_type`) REFERENCES `node_types` (`node_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `scenarios` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '시나리오 아이디',
+  `scenario_id` char(36) NOT NULL COMMENT '디렉터에서 생성한 시나리오 아이디',
+  `ver` varchar(50) DEFAULT NULL COMMENT '시나리오 버전',
+  `user_seq` int unsigned NOT NULL COMMENT '시나리오 생성자 아이디',
+  `cat_id` int unsigned DEFAULT NULL,
+  `nm` varchar(100) NOT NULL COMMENT '시나리오 이름',
+  `title` varchar(100) NOT NULL COMMENT '시나리오 제목',
+  `description` text COMMENT '시나리오 설명',
+  `scenario` json NOT NULL COMMENT '시나리오',
+  `design` text  NOT NULL COMMENT 'Director 에서 렌더링에 필요한 데이터',
+  `deploy_state` enum('TEST','BETA','PROD') NOT NULL DEFAULT 'TEST' COMMENT '운영환경 배포 상태',
+  `in_use` tinyint NOT NULL DEFAULT '1' COMMENT '사용여부',
+  `reg_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `upd_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `nm_UNIQUE` (`nm`) USING BTREE,
+  UNIQUE KEY `scenario_id_UNIQUE` (`scenario_id`),
+  KEY `fk_scenarios_scenario_catagories_idx` (`cat_id`),
+  CONSTRAINT `fk_scenarios_scenario_catagories` FOREIGN KEY (`cat_id`) REFERENCES `scenarios_categories` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3 COMMENT='프롬프트 시나리오들을 저장하는 테이블';
+
+CREATE TABLE `scenarios_categories` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `cat_nm` varchar(100) NOT NULL,
+  `description` text,
+  `in_use` tinyint NOT NULL DEFAULT '1',
+  `reg_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `upd_dtime` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3 COMMENT='시나리오 분류를 위한 카테고리 정의 테이블';
+
+
+use navi;
+-- insert into scenarios (scenario_id, ver, user_seq, cat_id, nm, title, description, design, scenario) 
+-- 	values('3afac5a4-02af-4cc0-8deb-a25c50a48c9a', '1.0', 1, 1, 'nm123', 'title', 'description', '{"design": {}}', '{"scenario": {}}');
+
+-- UPDATE scenarios 
+-- SET design = '{"designUpdate1": {}}', scenario = '{"scenarioUpdate1": {}}'
+-- WHERE scenario_id = '3afac5a4-02af-4cc0-8deb-a25c50a48c9a';
+
+
+use navi;
+INSERT INTO scenarios (scenario_id, ver, user_seq, cat_id, nm, title, description, design, scenario)
+	VALUES('8b0417cf-99d4-4df8-a73c-e58fa9d1cc2e', '1.0', 1, 1, 'test3', 'test3title', 'desc', 
+ JSON_QUOTE('{"nodes":[{"id":"chromadb_0","position":{"x":874.25,"y":272.5},"type":"customNode","data":{"label":"ChromaDB","name":"chromadb","version":1,"type":"ChromaDB","icon":"F:/work/ScenarioEditor/packages/server/node_modules/flowise-components/dist/nodes/promptflow/chromadb/chromadb.svg","category":"General","description":"ChromaDB Node","baseClasses":["ChromaDB"],"tags":["PromptFlow"],"note":"","inputs":{"input":""},"outputs":{"output":"next"},"filePath":"F:\\work\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\chromadb\\ChromaDB.js","inputAnchors":[{"label":"Input","name":"input","type":"Start | LLM","optional":true,"list":true,"id":"chromadb_0-input-input-Start | LLM"}],"inputParams":[],"outputAnchors":[{"name":"output","label":"Output","type":"options","description":"","options":[{"idx":0,"id":"chromadb_0-output-next-LLM | WebSearch","name":"next","label":"next","description":"","type":"LLM | WebSearch","type1":"","type2":"","isAnchor":true,"default":"next"}],"inputs":{},"default":"next"}],"id":"chromadb_0","selected":false},"width":300,"height":148,"selected":false,"positionAbsolute":{"x":874.25,"y":272.5},"dragging":false},{"id":"end_0","position":{"x":-109,"y":246},"type":"customNode","data":{"label":"End","name":"end","version":1,"type":"End","icon":"F:/work/ScenarioEditor/packages/server/node_modules/flowise-components/dist/nodes/promptflow/end/end.svg","category":"General","description":"종료","baseClasses":["End"],"tags":["PromptFlow"],"hideOutput":true,"hideInputLabel":true,"inputs":{"input":""},"filePath":"F:\\work\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\end\\End.js","inputAnchors":[{"label":"end","name":"input","type":"any","optional":true,"list":true,"id":"end_0-input-input-any"}],"inputParams":[],"outputs":{},"outputAnchors":[],"id":"end_0","selected":false},"width":150,"height":89,"selected":false,"positionAbsolute":{"x":-109,"y":246},"dragging":false},{"id":"llm_1","position":{"x":632.5709671651009,"y":84.23041672169869},"type":"customNode","data":{"label":"LLM","name":"llm","version":1,"type":"LLM","icon":"F:/work/ScenarioEditor/packages/server/node_modules/flowise-components/dist/nodes/promptflow/llm/llm.svg","category":"General","description":"LLM Node","baseClasses":["LLM"],"tags":["PromptFlow"],"note":"","inputs":{"input":"input","model":"gpt-4o-mini","file":"","prompt_filename":"","prompt":""},"outputs":{"output":"next"},"filePath":"F:\\work\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm\\LLM.js","inputAnchors":[],"inputParams":[{"label":"Input","name":"input","type":"Start | LLM | WebSearch | ChromaDB","type2":"string","default":"input","placeholder":"input var name","optional":true,"acceptVariable":true,"list":true,"dynamic":false,"id":"llm_1-input-input-Start | LLM | WebSearch | ChromaDB"},{"label":"Model","name":"model","type":"options","options":[{"label":"gpt-4o-mini","name":"gpt-4o-mini"},{"label":"gpt-4o","name":"gpt-4o"}],"default":"gpt-4o-mini","id":"llm_1-input-model-options"},{"label":"Load File","name":"file","type":"selectFile","type2":"dynamic","fileType":".txt, .html, .markdown, .md, .xml","dynamic":false,"id":"llm_1-input-file-selectFile"},{"label":"PromptFilename","name":"prompt_filename","type":"string","placeholder":"input file name","id":"llm_1-input-prompt_filename-string"},{"label":"Prompt","name":"prompt","type":"string","rows":4,"placeholder":"input prompt","id":"llm_1-input-prompt-string"}],"outputAnchors":[{"name":"output","label":"Output","type":"options","description":"","options":[{"idx":0,"id":"llm_1-output-next-any","name":"next","label":"next","description":"","type":"any","type1":"string","type2":"next","isAnchor":true,"hidden":false,"default":"next"},{"idx":1,"id":"llm_1-output-result-any","name":"result","label":"result","description":"","type":"any","type1":"string","type2":"append_parent","isAnchor":true,"hidden":true,"dynamic":false,"default":"result"}],"inputs":{},"default":"next"}],"id":"llm_1","selected":false},"width":300,"height":526,"selected":false,"dragging":false,"positionAbsolute":{"x":632.5709671651009,"y":84.23041672169869}},{"id":"llm_2","position":{"x":274.44409947571705,"y":-61.38160640475411},"type":"customNode","data":{"label":"LLM","name":"llm","version":1,"type":"LLM","icon":"F:/work/ScenarioEditor/packages/server/node_modules/flowise-components/dist/nodes/promptflow/llm/llm.svg","category":"General","description":"LLM Node","baseClasses":["LLM"],"tags":["PromptFlow"],"note":"","inputs":{"input":"input","model":"gpt-4o-mini","file":"memo.txt","prompt_filename":"","prompt":"","file1":"bbb","input1":"input1","file2":""},"outputs":{"output":"next"},"filePath":"F:\\work\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\llm\\LLM.js","inputAnchors":[],"inputParams":[{"label":"Input","name":"input","type":"Start | LLM | WebSearch | ChromaDB","type2":"string","default":"input","placeholder":"input var name","optional":true,"acceptVariable":true,"list":true,"dynamic":false,"id":"llm_2-input-input-Start | LLM | WebSearch | ChromaDB"},{"label":"Input","name":"input1","type":"Start | LLM | WebSearch | ChromaDB","type2":"string","default":"input1","placeholder":"input var name","optional":true,"acceptVariable":true,"list":true,"dynamic":true,"id":"llm_2-input-input1-Start | LLM | WebSearch | ChromaDB"},{"label":"Model","name":"model","type":"options","options":[{"label":"gpt-4o-mini","name":"gpt-4o-mini"},{"label":"gpt-4o","name":"gpt-4o"}],"default":"gpt-4o-mini","id":"llm_2-input-model-options"},{"label":"Load File","name":"file","type":"selectFile","type2":"dynamic","fileType":".txt, .html, .markdown, .md, .xml","dynamic":false,"id":"llm_2-input-file-selectFile"},{"label":"Load File","name":"file1","type":"selectFile","type2":"dynamic","fileType":".txt, .html, .markdown, .md, .xml","dynamic":true,"id":"llm_2-input-file1-selectFile"},{"label":"Load File","name":"file2","type":"selectFile","type2":"dynamic","fileType":".txt, .html, .markdown, .md, .xml","dynamic":true,"id":"llm_2-input-file2-selectFile"},{"label":"PromptFilename","name":"prompt_filename","type":"string","placeholder":"input file name","id":"llm_2-input-prompt_filename-string"},{"label":"Prompt","name":"prompt","type":"string","rows":4,"placeholder":"input prompt","id":"llm_2-input-prompt-string"}],"outputAnchors":[{"name":"output","label":"Output","type":"options","description":"","options":[{"idx":0,"id":"llm_2-output-next-any","name":"next","label":"next","description":"","type":"any","type1":"string","type2":"next","isAnchor":true,"hidden":false,"default":"next"},{"idx":1,"id":"llm_2-output-result-any","name":"result","label":"result","description":"","type":"any","type1":"string","type2":"append_parent","isAnchor":true,"hidden":true,"dynamic":false,"default":"result"}],"inputs":{},"default":"next"}],"id":"llm_2","selected":false},"width":300,"height":637,"selected":false,"positionAbsolute":{"x":274.44409947571705,"y":-61.38160640475411},"dragging":false},{"id":"chromadb_1","position":{"x":638.474157291849,"y":-122.38123771448429},"type":"customNode","data":{"label":"ChromaDB","name":"chromadb","version":1,"type":"ChromaDB","icon":"F:/work/ScenarioEditor/packages/server/node_modules/flowise-components/dist/nodes/promptflow/chromadb/chromadb.svg","category":"General","description":"ChromaDB Node","baseClasses":["ChromaDB"],"tags":["PromptFlow"],"note":"","inputs":{"input":"","dbname":"aaa"},"outputs":{"output":"next"},"filePath":"F:\\work\\ScenarioEditor\\packages\\server\\node_modules\\flowise-components\\dist\\nodes\\promptflow\\chromadb\\ChromaDB.js","inputAnchors":[{"label":"Input","name":"input","type":"Start | LLM","optional":true,"list":true,"id":"chromadb_1-input-input-Start | LLM"}],"inputParams":[{"label":"D.B Name","name":"dbname","type":"string","placeholder":"Input D.B Name","id":"chromadb_1-input-dbname-string"}],"outputAnchors":[{"name":"output","label":"Output","type":"options","description":"","options":[{"idx":0,"id":"chromadb_1-output-next-LLM | WebSearch","name":"next","label":"next","description":"","type":"LLM | WebSearch","type1":"","type2":"","isAnchor":true,"default":"next"}],"inputs":{},"default":"next"}],"id":"chromadb_1","selected":false},"width":300,"height":214,"selected":true,"dragging":false,"positionAbsolute":{"x":638.474157291849,"y":-122.38123771448429}}],"edges":[],"viewport":{"x":67.05513095486094,"y":175.38823932838594,"zoom":1.0163995858465167}}'),
+'{}');

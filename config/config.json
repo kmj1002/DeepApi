@@ -1,0 +1,21 @@
+{
+  "DB1": {
+    "HOST": "127.0.0.1",
+    "PORT": 3306,
+    "USER": "root",
+    "PASSWORD": "kmj1002",
+    "DATABASE": "navi"
+  },
+  "DB": {
+    "HOST": "flow.dev.deep3ai.com",
+    "PORT": 13306,
+    "USER": "app_director",
+    "PASSWORD": "ho4HgD!Ko7TK",
+    "DATABASE": "navi"
+  },
+  "COMMON": {
+    "PORT": 57612,
+    "HOST": "0.0.0.0"
+  }
+}
+
